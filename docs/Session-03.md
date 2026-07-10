@@ -40,7 +40,7 @@ Ubuntu Server was integrated with Active Directory using Kerberos, LDAP, SSSD, a
 |----------|------|
 | DC01 | Domain Controller |
 | WIN11-01 | Domain-Joined Workstation |
-| UBUNTU01 | Standalone Linux Server |
+| UBUNTU01 | Domain-Joined Linux Server |
 
 Ubuntu Server was still operating independently and had not yet been integrated into Active Directory.
 

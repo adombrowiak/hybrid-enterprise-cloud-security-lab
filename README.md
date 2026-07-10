@@ -65,6 +65,9 @@ The objective is to gain practical experience designing, deploying, securing, an
 ### Linux Services
 
 - OpenSSH
+- SSSD
+- UFW
+- unattended-upgrades
 - Git
 - curl
 - wget
@@ -83,9 +86,12 @@ Current architecture includes:
 - Hyper-V virtualization
 - Windows Server Active Directory domain
 - Windows 11 domain-joined workstation
-- Ubuntu Server integrated with Active Directory
+- Enterprise Linux server integrated with Active Directory
 - Enterprise DNS and Kerberos authentication
 - Centralized identity management across Windows and Linux
+- Active Directory delegated Linux administration
+- Host-based firewall protection
+- Enterprise SSH hardening
 
 ---
 
@@ -108,10 +114,13 @@ Current architecture includes:
 
 ### Security
 
-- Microsoft Defender
-- Microsoft Sentinel
-- Windows Event Forwarding (WEF)
-- Sysmon
+- Group Policy
+- Enterprise Security Groups
+- Least Privilege Administration
+- Active Directory Sudo Delegation
+- SSH Hardening
+- UFW Host Firewall
+- Automatic Security Updates
 
 ---
 
@@ -126,6 +135,9 @@ Current architecture includes:
 - LDAP
 - Hybrid Identity
 - Role-Based Access Control (RBAC)
+- Enterprise Linux Hardening
+- SSH Administration
+- Host Firewall Administration
 - Enterprise Troubleshooting
 - Infrastructure Documentation
 - Security Hardening
@@ -153,23 +165,25 @@ Current architecture includes:
 - ✅ LDAP integration
 - ✅ SSSD configuration
 - ✅ Automatic home directory provisioning via PAM
+- ✅ Active Directory sudo delegation
+- ✅ Enterprise SSH hardening
+- ✅ UFW host firewall deployment
+- ✅ Automatic security updates
 
 ### In Progress
 
-- 🚧 Enterprise Linux administration
-- 🚧 Active Directory-based SSH authentication
-- 🚧 Repository documentation reorganization
+- 🚧 Infrastructure automation
+- 🚧 Repository documentation refinement
 
 ### Planned
 
-- 📋 Infrastructure as Code (OpenTofu)
-- 📋 Configuration management with Ansible
-- 📋 Docker container platform
-- 📋 Microsoft Entra ID integration
-- 📋 Azure infrastructure deployment
-- 📋 Microsoft Sentinel integration
-- 📋 Enterprise security monitoring
-- 📋 Cloud security automation
+- 📋 Infrastructure as Code
+- 📋 Configuration Management
+- 📋 Docker
+- 📋 Entra ID
+- 📋 Azure
+- 📋 Sentinel
+- 📋 loud Security Automation
 
 ---
 
@@ -180,9 +194,9 @@ Current architecture includes:
 | Session 1 | Initial Infrastructure Deployment | ✅ Complete | [Session-01](docs/Session-01.md) |
 | Session 2 | Active Directory & Domain Services | ✅ Complete | [Session-02](docs/Session-02.md) |
 | Session 3 | Enterprise Identity & Hybrid Linux Integration | ✅ Complete | [Session-03](docs/Session-03.md) |
-| Session 4 | Enterprise Linux Administration & Hardening | ✅ Complete | [Session-04](docs/Session-04.md) |
-| Session 5 | Infrastructure Automation | 🚧 Planned | [Session-05](docs/Session-05.md) |
-| Session 6 | Hybrid Cloud Integration | 📋 Planned | [Session-06](docs/Session-06.md) |
+| Session 4 | Hybrid Identity Validation & Enterprise Linux Integration | ✅ Complete | [Session-04](docs/Session-04.md) |
+| Session 5 | Enterprise Linux Administration & Security Hardening | ✅ Complete | [Session-05](docs/Session-05.md) |
+| Session 6 | Hybrid Cloud Integration | 🚧 Planned | [Session-06](docs/Session-06.md) |
 | Session 7 | Enterprise Security Monitoring | 📋 Planned | [Session-07](docs/Session-07.md) |
 
 ---
@@ -195,6 +209,7 @@ Current architecture includes:
 | Windows Domain Services | ✅ |
 | Hybrid Linux Integration | ✅ |
 | Enterprise Linux Administration | ✅ |
+| Enterprise Linux Security Hardening | ✅ |
 | Infrastructure as Code | 📋 |
 | Container Platform | 📋 |
 | Azure Integration | 📋 |
@@ -216,7 +231,10 @@ hybrid-enterprise-cloud-security-lab/
 │   ├── Session-01.md
 │   ├── Session-02.md
 │   ├── Session-03.md
-│   ├── Architecture.md
+│   ├── Session-04.md
+│   ├── Session-05.md
+│   ├── Enterprise Architecture.md
+│   ├── Build-Log.md
 │   ├── Lessons-Learned.md
 │   ├── Troubleshooting.md
 │   └── screenshots/

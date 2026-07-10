@@ -45,11 +45,11 @@ A dedicated Hyper-V environment was created to host all systems within the lab. 
 
 ### Virtual Machines
 
-| System | Purpose |
-|----------|---------|
-| DC01 | Windows Server Domain Controller |
-| WIN11-01 | Enterprise Windows workstation |
-| UBUNTU01 | Enterprise Linux server |
+| System | Role |
+|----------|------|
+| DC01 | Domain Controller |
+| WIN11-01 | Domain-Joined Workstation |
+| UBUNTU01 | Enterprise Linux Server |
 
 A dedicated external virtual switch named **Hybrid-Lab-Switch** was created to provide network connectivity for all virtual machines.
 

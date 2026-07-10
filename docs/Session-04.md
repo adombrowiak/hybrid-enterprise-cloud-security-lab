@@ -1,4 +1,4 @@
-# Session 4 - Enterprise Linux Administration & Hybrid Identity Validation
+# Session 4 - Hybrid Identity Validation & Enterprise Linux Integration
 
 **Date:** July 2, 2026
 
