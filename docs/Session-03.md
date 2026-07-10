@@ -300,7 +300,7 @@ Validation of the standard Active Directory user account used for day-to-day aut
 
 Verification of the delegated administrative account's security group memberships.
 
-![Administrative Group Membership](screenshots/session-03/admin-group-membership.png)
+![Administrative Group Membership](screenshots/session-03/admin-user-group-membership.png)
 
 ---
 
@@ -308,7 +308,7 @@ Verification of the delegated administrative account's security group membership
 
 Validation of the Domain Admins group membership demonstrating delegated administrative access.
 
-![Domain Admins Group Membership](screenshots/session-03/domain-admins-membership.png)
+![Domain Admins Group Membership](screenshots/session-03/domain-admins-group-membership.png)
 
 ---
 
