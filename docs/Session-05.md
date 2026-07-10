@@ -109,8 +109,6 @@ The following items were successfully validated:
 
 ---
 
----
-
 # Challenges Encountered
 
 ## Sudo Policy Configuration
