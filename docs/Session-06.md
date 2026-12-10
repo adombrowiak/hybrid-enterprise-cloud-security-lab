@@ -49,7 +49,7 @@ Auditd was installed and enabled. Persistent audit rules were loaded using `auge
 |---------------------|-----------|
 | /etc/passwd, /etc/group, /etc/shadow, /etc/gshadow | identity |
 | /etc/sudoers, /etc/sudoers.d | privilege_config |
-| /usr/bin/sudo | privileged_execution |
+| /usr/lib/cargo/bin/sudo | privileged_execution |
 | /etc/sssd | sssd_config |
 | /etc/krb5.conf | kerberos_config |
 | /etc/ssh/sshd_config, /etc/ssh/sshd_config.d | ssh_config |
@@ -132,6 +132,10 @@ The historical sample averaged 98.83% idle CPU time. Scheduled collection was co
 
 NSS, PAM, and PAC responder sockets reported failures associated with conflicting responder activation configuration. The conflicting socket units were disabled and their failed states cleared. SSSD remained active, domain identity resolution succeeded, and machine trust was validated using `adcli testjoin --domain=corp.local`.
 
+## Sudo Executable Path
+
+The sudo entry point resolved to `/usr/lib/cargo/bin/sudo`. The execution watch was updated to monitor the resolved executable, and successful `execve` records were subsequently retrieved.
+
 ## Historical Performance Retrieval
 
 Initial historical queries returned only the system header. Explicit collection into the date-based Sysstat file followed by retrieval verified that historical measurements could be stored and read.
@@ -176,4 +180,96 @@ Continue enterprise infrastructure development and extend security monitoring in
 
 # Screenshots
 
-Validation screenshots were captured during implementation. Image publication is pending.
+## SSSD Responder Remediation
+
+Verification of active SSSD, zero failed units, domain identity resolution, and machine trust.
+
+![SSSD Responder Remediation](screenshots/session-06/sssd-remediation.png)
+
+---
+
+## Auditd Installation Validation
+
+Verification of the enabled audit service and kernel auditing status.
+
+![Auditd Installation Validation](screenshots/session-06/auditd-installation-validation.png)
+
+---
+
+## Enterprise Audit Rules
+
+Verification of the persistent 13-rule audit policy.
+
+![Enterprise Audit Rules](screenshots/session-06/enterprise-audit-rules-validation.png)
+
+---
+
+## Privileged Execution Audit
+
+Successful sudo execution recorded with original user attribution.
+
+![Privileged Execution Audit](screenshots/session-06/privileged-execution-audit.png)
+
+---
+
+## Privilege Configuration Audit
+
+Audit records for controlled creation and deletion of a temporary sudo policy file.
+
+![Privilege Configuration Audit](screenshots/session-06/privilege-configuration-audit.png)
+
+---
+
+## PAM Authentication Audit
+
+Successful authentication and account validation records.
+
+![PAM Authentication Audit](screenshots/session-06/pam-authentication-audit.png)
+
+---
+
+## Administrative Journal Validation
+
+Sudo command and session evidence retrieved from Journald.
+
+![Administrative Journal Validation](screenshots/session-06/sudo-journal-validation.png)
+
+---
+
+## Logging and Retention
+
+Verification of persistent journal settings, audit rotation configuration, and active services.
+
+![Logging and Retention](screenshots/session-06/log-retention-validation.png)
+
+---
+
+## Sysstat Scheduled Collection
+
+Verification of scheduled performance collection and maintenance timers.
+
+![Sysstat Scheduled Collection](screenshots/session-06/sysstat-timers.png)
+
+---
+
+## Live Performance Monitoring
+
+CPU, memory, and storage performance measurements.
+
+![Live Performance Monitoring](screenshots/session-06/live-performance-monitoring.png)
+
+---
+
+## Historical Performance Monitoring
+
+Successful manual collection and retrieval of historical CPU measurements.
+
+![Historical Performance Monitoring](screenshots/session-06/historical-performance-validation.png)
+
+---
+
+## Final Infrastructure Validation
+
+Verification of service health, audit rules, and Active Directory trust.
+
+![Final Infrastructure Validation](screenshots/session-06/final-health-validation.png)
