@@ -234,6 +234,16 @@ Current Linux security controls include:
 - PAM
 - Least Privilege Administration
 
+## Linux Auditing & Operational Monitoring
+
+- Auditd with 13 active rules for privileged execution and security configuration monitoring
+- Persistent Journald storage and independent Auditd rotation
+- Rsyslog and Logrotate for local log management
+- Sysstat historical performance monitoring with 30-day configured retention
+- SSH-based remote administration from the Windows host
+
+Log collection remains local to UBUNTU01; centralized SIEM integration is planned.
+
 This layered approach provides centralized identity management while implementing operating system-specific security controls appropriate for both Windows and Linux environments.
 
 ---
@@ -389,6 +399,9 @@ The Hybrid Enterprise & Cloud Security Lab has progressed from a standalone virt
 | SSH Hardening | ✅ Complete |
 | Host Firewall (UFW) | ✅ Complete |
 | Automatic Security Updates | ✅ Complete |
+| Linux Security Auditing | ✅ Complete |
+| Persistent Logging & Retention | ✅ Complete |
+| Historical Performance Monitoring | ✅ Complete |
 | Infrastructure Automation | 🚧 Planned |
 | Hybrid Cloud Integration | 🚧 Planned |
 | Containerization | 🚧 Planned |
