@@ -313,6 +313,49 @@ The unattended-upgrades service required validation to ensure automatic security
 
 ---
 
+# SSSD Responder Socket Failures
+
+## Symptoms
+
+NSS, PAM, and PAC responder sockets reported failed states while SSSD remained active.
+
+## Cause
+
+Journal diagnostics identified conflicting responder activation configuration.
+
+## Resolution
+
+Disabled the conflicting socket units and cleared their failed states.
+
+```bash
+sudo systemctl disable --now sssd-nss.socket sssd-pam.socket sssd-pac.socket
+sudo systemctl reset-failed sssd-nss.socket sssd-pam.socket sssd-pac.socket
+```
+
+## Validation
+
+- Zero failed systemd units.
+- SSSD active and domain identity resolution successful.
+- Machine trust verified using `sudo adcli testjoin --domain=corp.local`.
+
+---
+
+# Historical Sysstat Retrieval
+
+## Symptoms
+
+Historical CPU queries initially displayed only the system header.
+
+## Resolution
+
+Explicitly collected samples into the date-based historical file using `sar -o` and retrieved them using `sar -u -f`.
+
+## Validation
+
+Historical CPU measurements were successfully retrieved. Scheduled collection timers remained configured.
+
+---
+
 # Troubleshooting Strategy
 
 The majority of issues encountered throughout the project were resolved by validating one infrastructure layer at a time rather than rebuilding systems or repeatedly modifying configurations.
