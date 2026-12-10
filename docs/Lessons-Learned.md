@@ -61,6 +61,17 @@ This document captures key engineering lessons learned throughout the Hybrid Ent
 
 ---
 
+# Auditing & Operational Monitoring
+
+- Audit records preserve original login identity alongside elevated effective identity.
+- Generate and retrieve representative events to validate audit policies.
+- Log retention depends on both time and storage limits; disk protection can suspend auditing.
+- Historical performance data supports retrospective troubleshooting.
+- SSH enables remote administration without direct hypervisor console access.
+- SSSD responder activation conflicts should be diagnosed before changing domain membership.
+
+---
+
 # Documentation
 
 - Infrastructure documentation should evolve alongside the environment rather than being completed after implementation.
