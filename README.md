@@ -68,6 +68,11 @@ The objective is to gain practical experience designing, deploying, securing, an
 - SSSD
 - UFW
 - unattended-upgrades
+- Auditd
+- Journald
+- Rsyslog
+- Logrotate
+- Sysstat
 - Git
 - curl
 - wget
@@ -169,6 +174,9 @@ Current architecture includes:
 - ✅ Enterprise SSH hardening
 - ✅ UFW host firewall deployment
 - ✅ Automatic security updates
+- ✅ Linux security auditing and privileged activity monitoring
+- ✅ Persistent system logging and audit log rotation
+- ✅ Historical system performance monitoring
 
 ### In Progress
 
@@ -196,7 +204,7 @@ Current architecture includes:
 | Session 3 | Enterprise Identity & Hybrid Linux Integration | ✅ Complete | [Session-03](docs/Session-03.md) |
 | Session 4 | Hybrid Identity Validation & Enterprise Linux Integration | ✅ Complete | [Session-04](docs/Session-04.md) |
 | Session 5 | Enterprise Linux Administration & Security Hardening | ✅ Complete | [Session-05](docs/Session-05.md) |
-| Session 6 | Hybrid Cloud Integration | 🚧 Planned | [Session-06](docs/Session-06.md) |
+| Session 6 | Enterprise Linux Auditing & Operational Monitoring | ✅ Complete | [Session-06](docs/Session-06.md) |
 | Session 7 | Enterprise Security Monitoring | 📋 Planned | [Session-07](docs/Session-07.md) |
 
 ---
@@ -213,7 +221,8 @@ Current architecture includes:
 | Infrastructure as Code | 📋 |
 | Container Platform | 📋 |
 | Azure Integration | 📋 |
-| Security Monitoring | 📋 |
+| Linux Security Auditing & Operational Monitoring | ✅ |
+| Centralized Security Monitoring | 📋 |
 | SIEM Integration | 📋 |
 | Detection Engineering | 📋 |
 
@@ -233,6 +242,7 @@ hybrid-enterprise-cloud-security-lab/
 │   ├── Session-03.md
 │   ├── Session-04.md
 │   ├── Session-05.md
+│   ├── Session-06.md
 │   ├── Enterprise Architecture.md
 │   ├── Build-Log.md
 │   ├── Lessons-Learned.md
