@@ -371,3 +371,27 @@ The troubleshooting methodology used throughout the project consisted of:
 7. Perform functional testing.
 
 Following a structured troubleshooting methodology significantly reduced troubleshooting time, improved documentation quality, and increased overall infrastructure stability throughout the project.
+
+---
+
+# Session 7 — Monitoring and Network Validation
+
+## Chrony synchronization
+
+Initially unsynchronized with unresolved sources. `sudo chronyc refresh` restored five online sources, stratum 3 and normal leap status. DNS startup timing was suspected but not confirmed.
+
+## Wazuh Linux package architecture
+
+An arm64 DEB was rejected on the amd64 Ubuntu endpoint. Installing the matching amd64 package and enabling the service restored registration.
+
+## Dashboard event visibility
+
+Linux sudo events were present in manager alerts and the indexer but initially absent from the dashboard because DC01 was selected. Selecting UBUNTU01 and filtering rule 5402 exposed the event. Independent Windows event 4625 tests also succeeded.
+
+## Private network DHCP
+
+THREAT01 DHCP failure was expected on the private switch. Static IPv4 without gateway or DNS enabled private target connectivity. No direct enterprise or internet route was observed. Full containment is not established.
+
+## Outstanding items
+
+Windows evaluation expiration, Kali maintenance updates, SSSD sudo search scope warning, rootcheck rule 510 investigation, independent backups and enforced simulation containment remain follow-up items.
