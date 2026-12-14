@@ -35,7 +35,7 @@ The lab environment is hosted on a dedicated Windows 11 workstation utilizing Mi
 |-----------|---------------|
 | Host Operating System | Windows 11 |
 | Hypervisor | Microsoft Hyper-V |
-| Virtual Switch | Hybrid-Lab-Switch (External) |
+| Virtual Switch | Hybrid-Lab-Switch (External); Threat-Lab-Switch (Private) |
 
 The virtualization platform provides isolated enterprise infrastructure while supporting domain services, Windows and Linux administration, hybrid identity, and future cloud integration.
 
@@ -43,13 +43,15 @@ The virtualization platform provides isolated enterprise infrastructure while su
 
 # Virtual Machine Inventory
 
-The lab consists of three virtual machines that collectively simulate a small enterprise environment. Each system performs a dedicated role while integrating with the overall infrastructure through centralized identity management and enterprise networking.
+The lab consists of five virtual machines that collectively simulate a small enterprise environment. Each system performs a dedicated role while integrating with the overall infrastructure through centralized identity management and enterprise networking.
 
 | System | Operating System | Primary Role |
 |----------|-----------------|--------------|
 | DC01 | Windows Server 2022 Desktop Experience | Active Directory Domain Controller, DNS, and Identity Services |
 | WIN11-01 | Windows 11 Pro for Workstations | Domain-Joined Enterprise Workstation |
 | UBUNTU01 | Ubuntu Server 26.04 LTS | Domain-Joined Enterprise Linux Server |
+| SIEM01 | Ubuntu Server 24.04.5 LTS | Wazuh manager, indexer, dashboard and Filebeat |
+| THREAT01 | Kali Linux Rolling | Private adversary simulation workstation |
 
 Each virtual machine is configured to perform a specific function within the enterprise environment, allowing the lab to demonstrate Windows administration, Linux administration, hybrid identity, security engineering, and future cloud integration using a realistic multi-system architecture.
 
@@ -73,7 +75,9 @@ corp.local
 |----------|------------|------------------|
 | DC01 | 192.168.1.210 | Active Directory, DNS, Kerberos, LDAP |
 | WIN11-01 | 192.168.1.220 | Domain-Joined Enterprise Workstation |
-| UBUNTU01 | 192.168.1.230 | Domain-Joined Enterprise Linux Server |
+| UBUNTU01 | 192.168.1.230; 10.10.10.20 | Enterprise Linux and private target interface |
+| SIEM01 | 192.168.1.240 | Centralized security monitoring |
+| THREAT01 | 10.10.10.10 | Private simulation network |
 
 ### Default Gateway
 
@@ -242,7 +246,7 @@ Current Linux security controls include:
 - Sysstat historical performance monitoring with 30-day configured retention
 - SSH-based remote administration from the Windows host
 
-Log collection remains local to UBUNTU01; centralized SIEM integration is planned.
+Local logging remains in place; Wazuh agents now forward selected security telemetry to SIEM01.
 
 This layered approach provides centralized identity management while implementing operating system-specific security controls appropriate for both Windows and Linux environments.
 
@@ -405,6 +409,21 @@ The Hybrid Enterprise & Cloud Security Lab has progressed from a standalone virt
 | Infrastructure Automation | 🚧 Planned |
 | Hybrid Cloud Integration | 🚧 Planned |
 | Containerization | 🚧 Planned |
-| Security Operations | 🚧 Planned |
+| Centralized SIEM | ✅ Operational |
+| Private simulation infrastructure | ✅ Complete |
+| Security Operations | 🚧 Operational exercises next |
 
 The current environment provides a stable enterprise foundation for future implementation of infrastructure automation, hybrid cloud services, containerization, and advanced security monitoring while continuing to follow enterprise architecture and documentation best practices.
+
+# Session 7 topology
+
+```text
+Hybrid-Lab-Switch (External, 192.168.1.0/24)
+  DC01 .210 | WIN11-01 .220 | UBUNTU01 eth0 .230 | SIEM01 .240
+       Wazuh endpoint agents ---------------------> SIEM01
+
+Threat-Lab-Switch (Private, 10.10.10.0/24)
+  THREAT01 .10 <------> UBUNTU01 eth1 .20
+```
+
+THREAT01 has no default route or DNS; Ubuntu forwarding is disabled. Direct connectivity tests passed for the private target and failed for enterprise/internet destinations. This does not guarantee containment after target compromise. Disconnect the target external NIC or independently enforce isolation before active simulations. Five VM recovery checkpoints were verified; independent backups remain necessary. See [Session 7](Session-07.md).
