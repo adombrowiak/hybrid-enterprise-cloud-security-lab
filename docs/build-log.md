@@ -13,16 +13,21 @@ This document provides a chronological record of the Hybrid Enterprise & Cloud S
 | Session 3 | June 29, 2026 | Enterprise Identity & Hybrid Linux Integration | ✅ Complete |
 | Session 4 | July 2, 2026 | Hybrid Identity Validation & Enterprise Linux Integration | ✅ Complete |
 | Session 5 | July 10, 2026 | Enterprise Linux Administration & Security Hardening | ✅ Complete |
+| Session 6 | 2026 | Enterprise Linux Auditing & Operational Monitoring | ✅ Complete |
+| Session 7 | December 14, 2026 | Enterprise Security Monitoring & Adversary Simulation Infrastructure | ✅ Complete |
 
 ---
 
 # Documentation
 
-- [Session 1 - Environment Foundation](docs/Session-01.md)
-- [Session 2 - Active Directory Foundation](docs/Session-02.md)
-- [Session 3 - Enterprise Identity & Hybrid Linux Integration](docs/Session-03.md)
-- [Session 4 - Hybrid Identity Validation & Enterprise Linux Integration](docs/Session-04.md)
-- [Session 5 - Enterprise Linux Administration & Security Hardening](docs/Session-05.md)
+- [Session 1 - Environment Foundation](Session-01.md)
+- [Session 2 - Active Directory Foundation](Session-02.md)
+- [Session 3 - Enterprise Identity & Hybrid Linux Integration](Session-03.md)
+- [Session 4 - Hybrid Identity Validation & Enterprise Linux Integration](Session-04.md)
+- [Session 5 - Enterprise Linux Administration & Security Hardening](Session-05.md)
+
+- [Session 6 - Enterprise Linux Auditing](Session-06.md)
+- [Session 7 - Enterprise Security Monitoring](Session-07.md)
 
 ---
 
@@ -44,6 +49,10 @@ This document provides a chronological record of the Hybrid Enterprise & Cloud S
 - Enterprise SSH hardening
 - UFW host firewall
 - Automatic security updates
+- Linux auditing and operational monitoring
+- Wazuh SIEM and three active endpoint agents
+- Windows and Linux event validation
+- Private threat network and five VM checkpoints
 
 ## In Progress
 
@@ -54,7 +63,6 @@ This document provides a chronological record of the Hybrid Enterprise & Cloud S
 - Infrastructure automation
 - Containerization
 - Hybrid cloud integration
-- Security monitoring
-- Security operations
+- Practical security operations and investigations
 
 Refer to the project **README.md** for the current enterprise architecture, technology stack, implementation roadmap, and overall project status.
