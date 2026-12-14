@@ -39,6 +39,8 @@ The objective is to gain practical experience designing, deploying, securing, an
 - Windows Server 2022 Desktop Experience
 - Windows 11 Pro for Workstations
 - Ubuntu Server 26.04 LTS
+- Ubuntu Server 24.04.5 LTS (SIEM01)
+- Kali Linux Rolling (THREAT01)
 
 ### Identity & Directory Services
 
@@ -55,6 +57,7 @@ The objective is to gain practical experience designing, deploying, securing, an
 - DNS
 - DNS Forwarders
 - Hyper-V External Virtual Switch
+- Hyper-V Private Threat-Lab-Switch
 
 ### Security
 
@@ -178,10 +181,13 @@ Current architecture includes:
 - ✅ Persistent system logging and audit log rotation
 - ✅ Historical system performance monitoring
 
+- ✅ Wazuh centralized monitoring and three endpoint agents
+- ✅ Windows and Linux security event validation
+- ✅ Private threat simulation infrastructure and five VM baseline checkpoints
+
 ### In Progress
 
-- 🚧 Infrastructure automation
-- 🚧 Repository documentation refinement
+- 🚧 Practical security investigations and operational engineering
 
 ### Planned
 
@@ -191,7 +197,7 @@ Current architecture includes:
 - 📋 Entra ID
 - 📋 Azure
 - 📋 Sentinel
-- 📋 loud Security Automation
+- 📋 Cloud Security Automation
 
 ---
 
@@ -205,7 +211,7 @@ Current architecture includes:
 | Session 4 | Hybrid Identity Validation & Enterprise Linux Integration | ✅ Complete | [Session-04](docs/Session-04.md) |
 | Session 5 | Enterprise Linux Administration & Security Hardening | ✅ Complete | [Session-05](docs/Session-05.md) |
 | Session 6 | Enterprise Linux Auditing & Operational Monitoring | ✅ Complete | [Session-06](docs/Session-06.md) |
-| Session 7 | Enterprise Security Monitoring | 📋 Planned | [Session-07](docs/Session-07.md) |
+| Session 7 | Enterprise Security Monitoring & Adversary Simulation Infrastructure | ✅ Complete | [Session-07](docs/Session-07.md) |
 
 ---
 
@@ -222,8 +228,8 @@ Current architecture includes:
 | Container Platform | 📋 |
 | Azure Integration | 📋 |
 | Linux Security Auditing & Operational Monitoring | ✅ |
-| Centralized Security Monitoring | 📋 |
-| SIEM Integration | 📋 |
+| Centralized Security Monitoring | ✅ |
+| SIEM Integration | ✅ |
 | Detection Engineering | 📋 |
 
 ---
@@ -243,6 +249,7 @@ hybrid-enterprise-cloud-security-lab/
 │   ├── Session-04.md
 │   ├── Session-05.md
 │   ├── Session-06.md
+│   ├── Session-07.md
 │   ├── Enterprise Architecture.md
 │   ├── Build-Log.md
 │   ├── Lessons-Learned.md
@@ -261,3 +268,7 @@ hybrid-enterprise-cloud-security-lab/
 ## License
 
 This project is intended for educational and portfolio purposes.
+
+## Operational phase
+
+The initial infrastructure build is complete. Future work focuses on practical investigations, engineering and troubleshooting. Active adversary simulations require independently enforced containment; the dual-homed Ubuntu target is not a sufficient isolation boundary. Cloud and automation are future extensions.
