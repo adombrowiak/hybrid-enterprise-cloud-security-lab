@@ -68,4 +68,20 @@ All five VMs were gracefully shut down. Hyper-V checkpoints named `Session-07-In
 
 ## Validation evidence
 
-Nine approved screenshots are prepared; repository image publication is pending.
+![wazuh agent registration validation ](screenshots/session-07/wazuh-agent-registration-validation.png)
+
+![linux sudo event validation ](screenshots/session-07/linux-sudo-event-validation.png)
+
+![windows authentication failure validation ](screenshots/session-07/windows-authentication-failure-validation.png)
+
+![dc01 authentication failure validation ](screenshots/session-07/dc01-authentication-failure-validation.png)
+
+![siem final health validation ](screenshots/session-07/siem-final-health-validation.png)
+
+![threat final validation ](screenshots/session-07/threat-final-validation.png)
+
+![firewall forwarding validation ](screenshots/session-07/firewall-forwarding-validation.png)
+
+![ubuntu network validation ](screenshots/session-07/ubuntu-network-validation.png)
+
+![infrastructure baseline checkpoints ](screenshots/session-07/infrastructure-baseline-checkpoints.png)
