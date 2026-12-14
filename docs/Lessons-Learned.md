@@ -80,3 +80,15 @@ This document captures key engineering lessons learned throughout the Hybrid Ent
 - Every major configuration change should be validated before proceeding to the next implementation phase.
 - Recording root causes, troubleshooting steps, and final resolutions creates a valuable engineering knowledge base for future deployments.
 - Consistent documentation standards improve maintainability and make technical projects easier for others to understand and reproduce.
+
+---
+
+# Centralized Monitoring and Containment
+
+- Validate telemetry end to end: endpoint, manager, shipper, indexer and dashboard; agent registration alone is insufficient.
+- Check dashboard agent scope and time filters before diagnosing ingestion failure.
+- Match package architecture to the endpoint before installation.
+- Time synchronization supports reliable event correlation.
+- A private switch and disabled forwarding do not guarantee containment after compromise of a dual-homed target.
+- Hypervisor checkpoints support rollback but do not replace independent backups.
+- Storage latency and active time can reveal bottlenecks even when CPU utilization is low.
